@@ -1225,3 +1225,12 @@ overscroll-behavior: contain;
   --rw-border: rgba(15,23,42,0.12);
   --rw-icon-circle: rgba(15,23,42,0.08);
 }
+
+/* Shared public navigation theme */
+.navbar .nav-logo-img{display:block;width:112px;height:auto;max-height:44px;object-fit:contain}
+.navbar .nav-actions>.btn--ghost{background:transparent;color:#20243a;border-color:transparent}
+.navbar .nav-actions>.btn--primary{background:linear-gradient(105deg,#315be5,#b51dca);color:#fff;border:0;border-radius:999px;padding:10px 19px}
+.navbar .nav-toggle span{background:#20243a}
+.navbar .theme-toggle{display:none}
+@media(max-width:900px){.navbar .nav-logo-img{width:104px}.navbar .nav-link{padding:8px 7px;font-size:11px}.navbar .nav-actions{gap:8px}}
+@media(max-width:768px){.navbar .nav-logo-img{width:100px}.navbar .nav-actions>.btn--ghost{display:none}.navbar .nav-actions>.btn--primary{font-size:10px;padding:8px 13px}}
