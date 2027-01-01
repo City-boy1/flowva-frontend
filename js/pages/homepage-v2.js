@@ -32,7 +32,7 @@ function productCard(product) {
   const creator = product.creator?.name;
   const rating = product.rating == null ? '' : `<span class="fv-card-rating">★ ${Number(product.rating).toFixed(1)}</span>`;
   return `<article class="fv-card">
-    <a href="/marketplace.html?template=${encodeURIComponent(product.id)}" class="fv-thumb" aria-label="View ${esc(product.title)}">${image ? `<img src="${esc(image)}" alt="${esc(product.title)}" loading="lazy" decoding="async">` : '<div class="no-image">Preview unavailable</div>'}</a>
+    <a href="/marketplace.html?template=${encodeURIComponent(product.id)}" class="fv-thumb" aria-label="View ${esc(product.title)}">${image ? `<img src="${esc(image)}" alt="${esc(product.title)}" loading="lazy" decoding="async" onerror="this.remove();this.parentElement.classList.add('fv-thumb-fallback')">` : '<div class="no-image">Preview unavailable</div>'}</a>
     <h3 title="${esc(product.title)}">${esc(product.title || 'Untitled asset')}</h3>
     <div class="fv-card-meta"><span>${esc(product.category || 'Asset')} ${rating}</span><b>${money(product.price,product.currency)}</b></div>
     <div class="fv-card-by">${creator ? `by ${esc(creator)}` : 'Creator details unavailable'}</div>
