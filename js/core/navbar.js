@@ -191,6 +191,7 @@ function _buildNavbarHTML() {
         </div>
 
         <div class="nav-actions">
+          <button class="nav-delva-btn" id="nav-delva-btn" type="button"><span aria-hidden="true">✦</span> DELVA AI</button>
           ${isLoggedIn ? `
             <div class="notif-wrapper" id="notif-wrapper">
               <button class="notif-btn" id="notif-btn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
@@ -369,6 +370,10 @@ if (AppState.isLoggedIn()) {
     style.textContent = `
     .nav-link--desktop-hidden { display: none; }
 @media (max-width: 768px) { .nav-link--desktop-hidden { display: flex; } }
+      .nav-delva-btn { display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid #c9b8e8;border-radius:999px;background:linear-gradient(110deg,#fff,#f8f1ff);color:#423477;font:700 .82rem var(--font-body);box-shadow:0 2px 8px rgba(89,58,160,.10);cursor:pointer;white-space:nowrap; }
+      .nav-delva-btn span { color:#a34de1;font-size:1rem; }
+      .nav-delva-btn:hover { border-color:#9d78d5;box-shadow:0 4px 12px rgba(89,58,160,.16); }
+      @media(max-width:768px) { .nav-delva-btn { padding:7px 11px;font-size:.75rem; } }
       .nav-jobs-menu { position:relative; }
       .nav-jobs-menu>summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; }
       .nav-jobs-menu>summary::-webkit-details-marker { display:none; }
@@ -534,6 +539,27 @@ if (AppState.isLoggedIn()) {
       }
     });
   }
+
+  // DELVA is launched through the FlowvaMarket session-ticket bridge.
+  document.getElementById('nav-delva-btn')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (!AppState.isLoggedIn()) {
+      window.location.href = '/signup.html?next=delva';
+      return;
+    }
+    button.disabled = true;
+    try {
+      const result = await api.post('/delva/session-ticket', {});
+      const ticket = result.data?.data?.ticket;
+      if (!result.ok || !ticket) throw new Error('Could not open DELVA right now.');
+      const target = new URL('https://city-boy1.github.io/Delva-AI/');
+      target.hash = new URLSearchParams({ flowva_ticket: ticket }).toString();
+      window.location.href = target.toString();
+    } catch {
+      Toast.show('Could not connect to DELVA. Please try again.', 'error');
+      button.disabled = false;
+    }
+  });
 
   // Logout
   const logoutBtn = document.getElementById('nav-logout-btn');
