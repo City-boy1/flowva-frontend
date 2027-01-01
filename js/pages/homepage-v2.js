@@ -75,13 +75,22 @@ function renderStats(stats={}) {
     ? avatars.map(person => person.avatarUrl ? `<img class="fv-avatar" src="${esc(person.avatarUrl)}" alt="${esc(person.name || 'Flowva creator')}" loading="lazy">` : '').join('') + '<span>Trusted by creators worldwide</span>'
     : '<span>Trusted by creators worldwide</span>';
 }
+const simpleIconSlugs = {
+  'adobe-photoshop':'adobephotoshop','adobe-illustrator':'adobeillustrator','adobe-indesign':'adobeindesign',
+  coreldraw:'coreldraw',affinity:'affinity','sketch':'sketch','figma':'figma','adobe-after-effects':'adobeaftereffects',
+  'adobe-premiere-pro':'adobepremierepro','davinci-resolve':'davinciresolve','final-cut-pro':'finalcutpro',
+  blender:'blender','cinema-4d':'maxon','3ds-max':'autodesk',maya:'autodesk','adobe-animate':'adobeanimate',
+  spine:'spine','adobe-acrobat':'adobeacrobatreader',gltf:'gltf',autodesk:'autodesk',pixellab:'pixellab',
+  ibispaint:'ibispaint',picsart:'picsart','godaddy-studio':'godaddy','alight-motion':'alightmotion',
+  kinemaster:'kinemaster','vn-editor':'vn',capcut:'capcut'
+};
 async function loadFileTypes(category='All') {
   const result = await api.homepage.fileTypes(category);
   const items = result.ok ? (result.data?.fileTypes || []) : [];
   if (category === 'All') allFileTypes = items;
   const list = category === 'All' ? allFileTypes : items;
   $('#fv-filetypes').innerHTML = list.length
-    ? list.map(item => `<div class="fv-file"><b>.${esc(item.extension)}</b><span>${esc(item.name)}</span></div>`).join('')
+    ? list.map(item => { const slug = simpleIconSlugs[item.iconKey]; const icon = item.iconUrl || (slug ? `https://cdn.simpleicons.org/${slug}` : ''); return `<div class="fv-file"><span class="fv-file-mark">${icon ? `<img src="${esc(icon)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<b>.${esc(item.extension)}</b></span><span class="fv-file-name">${esc(item.name)}</span></div>`; }).join('')
     : '<div class="fv-empty">The supported file catalog could not be loaded.</div>';
 }
 async function loadHome() {
