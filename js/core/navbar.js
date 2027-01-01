@@ -112,12 +112,11 @@ function _buildNavbarHTML() {
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
   const links = [
-    { href: '/index.html', label: 'Home' },
-    { href: '/marketplace.html', label: 'Marketplace' },
-    { href: '/dashboard.html', label: 'Dashboard', authOnly: true },
+    { href: '/marketplace.html', label: 'Explore' },
+    { href: '/marketplace.html', label: 'Templates' },
     { href: '/creator.html', label: 'Creators' },
-    { href: '/footer/community.html', label: 'Community', guestOnly: true },
-    { href: '/footer/about.html', label: 'About', guestOnly: true },
+    { href: '/footer/community.html', label: 'Community' },
+    { href: '/dashboard.html', label: 'Dashboard', authOnly: true },
     { href: '/messages.html', label: 'Messages', authOnly: true },
     { href: '/admin.html', label: 'Admin', authOnly: true, adminOnly: true },
   ];
