@@ -34,6 +34,13 @@ function renderCategories(categories=[]) {
   const source = categories.length ? categories : labels.map((name,i)=>({name,description:'Explore published '+name.toLowerCase(),count:0,minimumPrice:null}));
   $('#fv-categories').innerHTML = source.slice(0,4).map((c,i)=>`<a class="fv-category" href="/marketplace.html?category=${encodeURIComponent(c.key || c.name)}"><div class="cat-icon">${icons[i%icons.length]}</div><h3>${esc(c.name)}</h3><p>${esc(c.description || 'Explore creator-made assets and resources.')}</p><small>${Number(c.count||0).toLocaleString()} available · ${c.minimumPrice == null ? 'Explore' : 'From '+money(c.minimumPrice,'GHS')}</small></a>`).join('');
 }
+async function loadFileTypes() {
+  const result = await api.homepage.fileTypes('All');
+  const items = result.ok ? (result.data?.fileTypes || []) : [];
+  $('#fv-filetypes').innerHTML = items.length
+    ? items.map(item => `<span class="fv-file"><b>.${esc(item.extension)}</b><span>${esc(item.name)}</span></span>`).join('')
+    : '<span class="fv-file">Supported file formats will appear here when the catalog is available.</span>';
+}
 function renderStats(stats={}) {
   $('#fv-new-count').textContent = Number(stats.newThisWeek || 0).toLocaleString();
   $('#fv-total-count').textContent = Number(stats.templates || 0).toLocaleString();
@@ -64,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', e => { e.preventDefault(); search($('#fv-query').value); });
   document.querySelectorAll('[data-search]').forEach(b => b.addEventListener('click', () => { $('#fv-query').value=b.dataset.search; search(b.dataset.search); }));
   $('#fv-view-all').addEventListener('click', e => { if ($('#fv-query').value.trim()) return; });
-  $('#fv-ai').addEventListener('click', () => go('/delva.html'));
+  $('#fv-ai').addEventListener('click', () => go('/delva.html'));\n  $('#fv-ai-hero').addEventListener('click', () => go('/delva.html'));
   $('#fv-canvas').addEventListener('click', () => go('/studio.html'));
   $('#fv-signup').addEventListener('click', () => go('/signup.html'));
   $('#fv-login').addEventListener('click', () => { window.location.href='/login.html'; });
@@ -76,5 +83,5 @@ document.addEventListener('DOMContentLoaded', () => {
     const items=homeData?.products || [];
     renderProducts(activeFilter==='All'?items:items.filter(p=>(p.category||'').toLowerCase().includes(activeFilter.toLowerCase())));
   });
-  loadHome();
+  loadHome();\n  loadFileTypes();
 });
