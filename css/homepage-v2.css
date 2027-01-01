@@ -121,3 +121,42 @@
  .fv-section-head{align-items:flex-end;gap:12px}
  .fv-section-head a{white-space:nowrap}
 }
+
+/* The shared navbar is used across every Flowva page. */
+#shared-navbar .navbar{height:76px;background:rgba(255,255,255,.96);border-bottom:1px solid #edf0f7;box-shadow:0 3px 18px rgba(24,31,75,.035);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#shared-navbar .navbar.scrolled{background:rgba(255,255,255,.98);box-shadow:0 8px 24px rgba(24,31,75,.08)}
+#shared-navbar .nav-content{max-width:1440px;padding:0 clamp(20px,4.5vw,68px);gap:18px}
+#shared-navbar .nav-logo-img{display:block;width:112px;height:auto;max-height:44px;object-fit:contain}
+#shared-navbar .nav-links{gap:2px}
+#shared-navbar .nav-link{padding:9px 11px;color:#30374c;font-size:12px;font-weight:650}
+#shared-navbar .nav-link:hover,#shared-navbar .nav-link.active{background:#f0efff;color:#4f46e5}
+#shared-navbar .nav-actions{gap:13px}
+#shared-navbar .nav-delva-btn{padding:9px 15px;background:#fff;border:1px solid #dcd9ee;color:#312c54;font-size:12px}
+#shared-navbar .nav-actions>.btn--ghost{background:transparent;color:#20243a;border:0;font-size:12px}
+#shared-navbar .nav-actions>.btn--primary{background:linear-gradient(105deg,#315be5,#b51dca);color:#fff;border:0;border-radius:999px;padding:10px 19px;font-size:12px}
+#shared-navbar .theme-toggle{display:none}
+#shared-navbar .nav-toggle{border:0;background:transparent}
+#shared-navbar .nav-toggle span{background:#20243a}
+#shared-navbar .nav-jobs-menu>summary{color:#30374c}
+@media(max-width:900px){
+ #shared-navbar .navbar{height:68px}
+ #shared-navbar .nav-content{padding:0 20px}
+ #shared-navbar .nav-logo-img{width:104px}
+ #shared-navbar .nav-links{gap:0}
+ #shared-navbar .nav-link{padding:8px 7px;font-size:11px}
+ #shared-navbar .nav-actions{gap:8px}
+ #shared-navbar .nav-delva-btn{padding:7px 10px;font-size:10px}
+}
+@media(max-width:768px){
+ #shared-navbar .navbar{height:65px}
+ #shared-navbar .nav-content{padding:0 17px}
+ #shared-navbar .nav-logo-img{width:100px}
+ #shared-navbar .nav-links{position:absolute;top:65px;left:0;right:0;display:none;align-items:stretch;flex-direction:column;gap:5px;padding:17px 20px 22px;background:rgba(255,255,255,.99);border-bottom:1px solid #e8eaf5;box-shadow:0 18px 35px rgba(24,31,75,.13);max-height:calc(100dvh - 65px);overflow-y:auto}
+ #shared-navbar .nav-links.mobile-open{display:flex}
+ #shared-navbar .nav-link{padding:11px 12px;font-size:13px;border-radius:10px}
+ #shared-navbar .nav-actions{gap:8px}
+ #shared-navbar .nav-delva-btn{font-size:10px;padding:7px 9px}
+ #shared-navbar .nav-toggle{display:flex;width:28px}
+ #shared-navbar .nav-actions>.btn--ghost{display:none}
+ #shared-navbar .nav-actions>.btn--primary{font-size:10px;padding:8px 13px}
+}
