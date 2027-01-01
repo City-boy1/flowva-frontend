@@ -2738,6 +2738,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   applyRoleUI();
 
+  document.getElementById('btn-dashboard-editor')?.addEventListener('click', () => {
+    window.location.href = 'https://city-boy1.github.io/flowva-editor/';
+  });
+
   document.getElementById('btn-dashboard-delva')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     button.disabled = true;
