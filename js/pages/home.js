@@ -831,6 +831,27 @@ if (isVideo) {
   // HERO BUTTONS
   // ─────────────────────────────────────────────────────────────────────────
 
+  document.getElementById('btn-delva')?.addEventListener('click', async () => {
+    if (!AppState.isLoggedIn()) {
+      Toast.show('Please sign up or log in to FlowvaMarket before using DELVA AI.', 'info');
+      setTimeout(() => { window.location.href = 'signup.html'; }, 700);
+      return;
+    }
+    const button = document.getElementById('btn-delva');
+    if (button) { button.disabled = true; button.textContent = 'Connecting to DELVA…'; }
+    try {
+      const result = await api.post('/delva/session-ticket', {});
+      const ticket = result.data?.data?.ticket;
+      if (!result.ok || !ticket) throw new Error(result.error || result.data?.message || 'Could not open DELVA right now.');
+      const target = new URL('https://city-boy1.github.io/Delva-AI/');
+      target.searchParams.set('flowva_ticket', ticket);
+      window.location.href = target.toString();
+    } catch (error) {
+      Toast.show(error.message || 'Could not connect to DELVA. Please try again.', 'error');
+      if (button) { button.disabled = false; button.textContent = 'Generate with DELVA AI'; }
+    }
+  });
+
   document.getElementById('btn-hire')?.addEventListener('click', () => {
     if (AppState.isLoggedIn()) {
       window.location.href = 'post-a-job.html';
