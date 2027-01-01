@@ -850,7 +850,12 @@ if (isVideo) {
     }
   });
 
-  document.getElementById('btn-editor')?.addEventListener('click', () => {
+  document.getElementById('btn-editor')?.addEventListener('click', async () => {
+    await api.restoreSession();
+    if (!AppState.isLoggedIn()) {
+      window.location.href = 'signup.html?next=flowvacanvas';
+      return;
+    }
     window.location.href = 'https://city-boy1.github.io/flowva-editor/';
   });
 
