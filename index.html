@@ -4,45 +4,60 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="FlowvaMarket — discover digital assets, connect with creators and hire creative talent.">
 <title>FlowvaMarket — Create, buy and hire creatives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/css/homepage-v2.css">
 </head>
 <body>
 <div class="fv-shell">
 <header class="fv-header">
-  <a class="fv-logo" href="/" aria-label="Flowva home"><img src="/assets/images/logo.png" alt="Flowva — Where Creators Thrive"></a>
-  <nav class="fv-nav" aria-label="Main navigation">
-    <a class="explore" href="/marketplace.html">Explore</a><a href="/marketplace.html">Templates</a><a href="/creators.html">Creators</a><a href="/jobs.html">Jobs</a><a href="/community.html">Community</a>
-  </nav>
-  <div class="fv-head-actions"><button class="fv-ai-pill" id="fv-ai">✦ DELVA AI</button><a class="fv-login" id="fv-login" href="/login.html">Login</a><button class="fv-signup" id="fv-signup">Sign Up</button><button class="fv-menu" id="fv-menu" aria-label="Open menu">☰</button></div>
+ <a class="fv-logo" href="/" aria-label="Flowva home"><img src="/assets/images/logo.png" alt="Flowva — Where Creators Thrive"></a>
+ <nav class="fv-nav" aria-label="Main navigation"><a class="explore" href="/marketplace.html">Explore</a><a href="/marketplace.html?type=templates">Templates</a><a href="/marketplace.html?type=animations">Animations</a><a href="/marketplace.html?type=whiteboard">Whiteboard</a><a href="/creators.html">Creators</a><a href="/pricing.html">Pricing</a></nav>
+ <div class="fv-head-actions"><a class="fv-icon-link" href="/search.html" aria-label="Search">⌕</a><a class="fv-icon-link" href="/wishlist.html" aria-label="Saved items">♡</a><a class="fv-icon-link fv-cart" href="/cart.html" aria-label="Cart">♧<i id="fv-cart-count">0</i></a><a class="fv-login" id="fv-login" href="/login.html">Sign in</a><button class="fv-ai-pill" id="fv-ai">✦ DELVA AI</button><button class="fv-signup" id="fv-signup">Design with FlowvaCanvas</button><button class="fv-menu" id="fv-menu" aria-label="Open menu">☰</button></div>
 </header>
-<nav class="fv-mobile-nav" id="fv-mobile-nav"><a href="/marketplace.html">Explore</a><a href="/marketplace.html">Templates</a><a href="/creators.html">Creators</a><a href="/jobs.html">Jobs</a><a href="/community.html">Community</a></nav>
+<nav class="fv-mobile-nav" id="fv-mobile-nav"><a href="/marketplace.html">Explore</a><a href="/marketplace.html?type=templates">Templates</a><a href="/marketplace.html?type=animations">Animations</a><a href="/marketplace.html?type=whiteboard">Whiteboard</a><a href="/creators.html">Creators</a><a href="/pricing.html">Pricing</a><a href="/login.html">Sign in</a></nav>
 <main class="fv-main">
 <section class="fv-hero">
  <div class="fv-hero-copy">
+  <div class="fv-new-pill"><span>✦</span> New: <b id="fv-new-count">—</b> templates added this week</div>
   <h1>Create, buy and<br>hire <span>creatives.</span></h1>
   <p class="fv-intro">FlowvaMarket is an all-in-one digital asset marketplace and creator community. Discover, buy and hire the best creative work — all in one place.</p>
-  <form class="fv-search" id="fv-search"><span class="glass">⌕</span><input id="fv-query" type="search" placeholder="Search templates, creators, WebGL, UI kits..." aria-label="Search marketplace"><select aria-label="Asset type"><option>All Assets</option><option>Templates</option><option>WebGL</option><option>UI Kits</option><option>Tutorials</option></select><button type="submit">Search</button></form>
+  <form class="fv-search" id="fv-search"><span class="glass">⌕</span><input id="fv-query" type="search" placeholder="Search templates, creators, WebGL, UI kits..." aria-label="Search marketplace"><select id="fv-search-type" aria-label="Asset type"><option value="">All Assets</option><option value="Templates">Templates</option><option value="Animations">Animations</option><option value="Whiteboard">Whiteboard</option></select><button type="submit">Search</button></form>
   <div class="fv-popular"><strong>Popular:</strong><button class="fv-tag" data-search="WebGL">WebGL</button><button class="fv-tag" data-search="UI Kits">UI Kits</button><button class="fv-tag" data-search="3D Components">3D Components</button><button class="fv-tag" data-search="Tutorials">Tutorials</button><button class="fv-tag" data-search="Figma">Figma</button></div>
   <div class="fv-hero-actions">
    <button class="fv-action ai" id="fv-ai-hero"><span class="fv-action-icon">✧</span><span><b>Generate with DELVA AI ✦</b><small>Create assets in seconds</small></span><span class="arrow">➜</span></button>
    <button class="fv-action canvas" id="fv-canvas"><span class="fv-action-icon">✎</span><span><b>Design with FlowvaCanvas</b><small>Open the editor and start creating</small></span><span class="arrow">›</span></button>
   </div>
  </div>
- <div class="fv-hero-art" id="fv-hero-art" aria-label="Featured marketplace asset preview"><div class="fv-art-dots"></div><div class="fv-art-lines"></div><div class="fv-product-float"><div class="no-image">Featured creator assets</div><strong>Discover creative work</strong><small>Templates · WebGL · UI kits</small></div><div class="fv-float-chip fv-chip-top"><b>Flowva creators</b>Discover talent</div><div class="fv-float-chip fv-chip-bottom fv-chip-purple">✦ Made by creators</div></div>
+ <div class="fv-hero-art" id="fv-hero-art" aria-label="Featured creator asset preview"><div class="fv-art-dots"></div><div class="fv-art-lines"></div><div class="fv-product-float"><div class="no-image">Discover creator-made assets</div><strong>Explore FlowvaMarket</strong><small>Templates · Animations · Whiteboard</small></div></div>
 </section>
+<section class="fv-trust-strip"><div><b id="fv-total-count">—</b><span>Published assets</span></div><div><b id="fv-creators-count">—</b><span>Verified creators</span></div><div><b id="fv-rating">—</b><span>Buyer rating</span></div><div class="fv-trust-avatars" id="fv-creator-avatars"><span>Trusted by creators worldwide</span></div></section>
 <section class="fv-section" id="featured">
- <div class="fv-section-head"><h2 id="fv-products-title">Featured Templates</h2><a id="fv-view-all" href="/marketplace.html">View all →</a></div>
- <div class="fv-filters" id="fv-filter-row"><button class="fv-filter active" data-filter="All">All</button><button class="fv-filter" data-filter="WebGL">⬡ WebGL</button><button class="fv-filter" data-filter="UI Kit">▦ UI Kits</button><button class="fv-filter" data-filter="Tutorial">◉ Tutorials</button><button class="fv-filter" data-filter="Creator">♧ Creators</button><button class="fv-filter" data-filter="Project">▤ Projects</button></div>
+ <div class="fv-section-head"><div><span class="fv-eyebrow">DISCOVER THE MARKETPLACE</span><h2 id="fv-products-title">Featured Templates</h2></div><a id="fv-view-all" href="/marketplace.html">View all →</a></div>
+ <div class="fv-filters" id="fv-filter-row"><button class="fv-filter active" data-filter="All">All</button><button class="fv-filter" data-filter="WebGL">♧ WebGL</button><button class="fv-filter" data-filter="UI Kit">▦ UI Kits</button><button class="fv-filter" data-filter="Tutorial">◉ Tutorials</button><button class="fv-filter" data-filter="Creator">♧ Creators</button><button class="fv-filter" data-filter="Project">▤ Projects</button></div>
  <div class="fv-products" id="fv-products"><div class="fv-loading">Loading published assets…</div></div>
 </section>
-<section class="fv-section">
- <div class="fv-section-head"><h2>Browse Categories</h2><a href="/marketplace.html">Explore all →</a></div>
- <div class="fv-category-grid" id="fv-categories"><div class="fv-loading">Loading categories…</div></div>
-</section>
-<section class="fv-rewards"><div><h2>Grow your creative career with Flowva</h2><p>Discover opportunities, showcase your work, sell digital assets and connect with clients around the world. New this week: <strong id="fv-new-count">—</strong> · Published assets: <strong id="fv-total-count">—</strong>.</p></div><a href="/signup.html">Get started →</a></section>
-<section class="fv-section"><div class="fv-section-head"><h2>Supported File Types</h2><a href="/supported-files.html">View all →</a></div><div class="fv-filetypes" id="fv-filetypes"><span class="fv-file">Supported formats are loaded from Flowva's file catalog.</span></div></section>
+<section class="fv-section fv-category-section"><div class="fv-section-head"><div><span class="fv-eyebrow">FIND WHAT YOU NEED</span><h2>Explore Marketplace</h2><p>Discover quality creative assets made by creators around the world.</p></div><a href="/marketplace.html">Explore all →</a></div><div class="fv-category-grid" id="fv-categories"><div class="fv-loading">Loading categories…</div></div></section>
+<section class="fv-studio-section"><div class="fv-studio-copy"><span class="fv-eyebrow">FLOWVA · UPLOAD · EARN · HIRE</span><h2>Connect with creators, and discover creative assets.</h2><p>FlowvaMarket is an all-in-one digital asset marketplace and creator community. Creators upload WebGL components, UI kits, design templates and coding tutorials, while clients buy assets, hire talent and manage projects.</p><div class="fv-studio-actions"><a class="fv-primary" href="/signup.html">Get started</a><a class="fv-secondary" href="/auth/google">Sign up with Google</a></div><div class="fv-trust-chips"><span>✓ Escrow-protected projects</span><span>✓ Mobile money and card payouts</span><span>✓ 30 file formats</span></div></div><div class="fv-studio-panel"><div class="fv-studio-icon">✦</div><h3>Meet Flowva Studio</h3><p>Create and edit your ideas in one connected creative workspace. Move from inspiration to a finished design without losing your flow.</p><a href="/studio.html">Explore Flowva Studio →</a></div></section>
+<section class="fv-section" id="new-on-flowva"><div class="fv-section-head"><div><span class="fv-eyebrow">FRESH FROM OUR CREATORS</span><h2>New on Flowva</h2></div><a href="/marketplace.html?sort=newest">See all →</a></div><div class="fv-products" id="fv-new-products"><div class="fv-loading">Loading the newest published assets…</div></div></section>
+<section class="fv-work-section"><div class="fv-work-heading"><span class="fv-eyebrow">CREATE · SELL · COLLABORATE</span><h2>One place for your whole creative journey.</h2><p>From finding the right asset to hiring talent and managing projects, Flowva brings the creative process together.</p></div><div class="fv-feature-grid">
+ <article><span>01</span><h3>Browse interactive cloneables and templates</h3><p>Preview creator-made assets, explore the details and download the source files you purchase.</p></article>
+ <article><span>02</span><h3>Track template sales and creator earnings</h3><p>Creators can follow their real sales, purchases and earnings from their account dashboard.</p></article>
+ <article><span>03</span><h3>Sell high-fidelity design resources</h3><p>Publish your original templates, UI kits, components and tutorials for a global audience.</p></article>
+ <article><span>04</span><h3>Post projects and hire creative developers</h3><p>Find the right creative talent and manage project work through Flowva.</p></article>
+ <article><span>05</span><h3>Collaborate and pay creators globally</h3><p>Use supported payment methods and project protection when working with creators.</p></article>
+</div></section>
+<section class="fv-rewards"><div class="fv-rewards-copy"><span class="fv-eyebrow">MONTHLY PROGRAM</span><h2>Creator Rewards Program</h2><p>Celebrate creators who consistently publish great work, make sales and earn positive buyer feedback. Qualifying creators can receive monthly rewards and extra visibility.</p><div class="fv-reward-list"><span>🏆 Cash prizes up to $500/month</span><span>🎁 Gift cards</span><span>✦ Pro tools and credits</span><span>✓ Badge and certificate</span><span>★ Homepage feature</span></div><a href="/creator-rewards.html">Explore the Creator Rewards Program →</a></div><div class="fv-reward-card"><div class="fv-trophy">🏆</div><h3>Creator of the month</h3><p>Recognising outstanding creator contributions.</p><a href="/creators.html">Meet our creators →</a></div></section>
+<section class="fv-section fv-file-section"><div class="fv-section-head"><div><span class="fv-eyebrow">CREATE WITH YOUR TOOLS</span><h2>Supported File Types</h2><p>Explore the creative formats supported across Flowva's marketplace and editor.</p></div><a href="/supported-files.html">View all formats →</a></div><div class="fv-file-filter" id="fv-file-filter"><button class="fv-filter active" data-file-category="All">All 30</button><button class="fv-filter" data-file-category="Desktop">Desktop</button><button class="fv-filter" data-file-category="Mobile apps">Mobile apps</button></div><div class="fv-filetypes" id="fv-filetypes"><span class="fv-loading">Loading supported formats…</span></div><p class="fv-file-note">FlowvaCanvas templates open as editable JSON. Videos export as MP4. File compatibility depends on the application and source project supplied by the creator.</p></section>
+<section class="fv-bottom-cta"><h2>Have something creative in mind?</h2><p>Join Flowva to discover assets, share your work and connect with creators.</p><a href="/signup.html">Get started with Flowva →</a></section>
 </main>
-<footer class="fv-footer"><span>© 2027 Flowva. Where Creators Thrive.</span><span><a href="/footer/terms.html">Terms</a> · <a href="/footer/privacy.html">Privacy</a> · <a href="/footer/contact.html">Contact</a></span></footer>
+<footer class="fv-footer">
+ <div class="fv-footer-top"><div class="fv-footer-brand"><a class="fv-logo" href="/"><img src="/assets/images/logo.png" alt="Flowva"></a><p>Where creators thrive. Discover creative assets, connect with talent and bring your ideas to life.</p><div class="fv-socials"><a href="https://www.instagram.com/flowva" aria-label="Instagram">◎</a><a href="https://www.facebook.com/flowva" aria-label="Facebook">f</a><a href="https://www.linkedin.com/company/flowva" aria-label="LinkedIn">in</a></div></div>
+ <div class="fv-footer-col"><h3>Explore</h3><a href="/marketplace.html">Marketplace</a><a href="/marketplace.html?type=templates">Templates</a><a href="/creators.html">Creators</a><a href="/jobs.html">Jobs</a></div>
+ <div class="fv-footer-col"><h3>Create</h3><a href="/studio.html">FlowvaCanvas</a><a href="/delva.html">DELVA AI</a><a href="/creator-rewards.html">Creator Rewards</a><a href="/signup.html">Become a creator</a></div>
+ <div class="fv-footer-col"><h3>Support</h3><a href="/footer/faqs.html">FAQs</a><a href="/footer/support.html">Help centre</a><a href="/footer/contact.html">Contact us</a><a href="/footer/community.html">Community</a></div>
+ <div class="fv-footer-col"><h3>Legal</h3><a href="/footer/terms.html">Terms of service</a><a href="/footer/privacy.html">Privacy policy</a><a href="/footer/community-guidelines.html">Community guidelines</a></div></div>
+ <div class="fv-footer-bottom"><span>© 2027 Flowva. All rights reserved.</span><span>Made for creators, everywhere.</span></div>
+</footer>
 </div>
 <script type="module" src="/js/pages/homepage-v2.js"></script>
 </body></html>
