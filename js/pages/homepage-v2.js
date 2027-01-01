@@ -6,6 +6,23 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&a
 const money = (price,currency='GHS') => price == null ? 'Price on request' : new Intl.NumberFormat(undefined,{style:'currency',currency:currency==='GHS'?'GHS':currency,maximumFractionDigits:2}).format(Number(price));
 const signedIn = () => Boolean(AppState.getToken?.() || AppState.getUser?.());
 const go = path => { window.location.href = signedIn() ? path : '/signup.html'; };
+async function openDelva(button) {
+  if (!signedIn()) { window.location.href='/signup.html'; return; }
+  const original = button.textContent;
+  button.disabled = true;
+  try {
+    const result = await api.post('/delva/session-ticket',{});
+    const ticket = result.data?.data?.ticket;
+    if (!result.ok || !ticket) throw new Error(result.error || 'Could not open DELVA right now.');
+    const target = new URL('https://city-boy1.github.io/Delva-AI/');
+    target.hash = new URLSearchParams({flowva_ticket:ticket}).toString();
+    window.location.href = target.toString();
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = original;
+    window.alert(error.message || 'Could not connect to DELVA. Please try again.');
+  }
+}
 let homeData = null;
 let currentProducts = [];
 let allFileTypes = [];
@@ -15,7 +32,7 @@ function productCard(product) {
   const creator = product.creator?.name;
   const rating = product.rating == null ? '' : `<span class="fv-card-rating">★ ${Number(product.rating).toFixed(1)}</span>`;
   return `<article class="fv-card">
-    <a href="/template.html?id=${encodeURIComponent(product.id)}" class="fv-thumb" aria-label="View ${esc(product.title)}">${image ? `<img src="${esc(image)}" alt="${esc(product.title)}" loading="lazy" decoding="async">` : '<div class="no-image">Preview unavailable</div>'}</a>
+    <a href="/marketplace.html?template=${encodeURIComponent(product.id)}" class="fv-thumb" aria-label="View ${esc(product.title)}">${image ? `<img src="${esc(image)}" alt="${esc(product.title)}" loading="lazy" decoding="async">` : '<div class="no-image">Preview unavailable</div>'}</a>
     <h3 title="${esc(product.title)}">${esc(product.title || 'Untitled asset')}</h3>
     <div class="fv-card-meta"><span>${esc(product.category || 'Asset')} ${rating}</span><b>${money(product.price,product.currency)}</b></div>
     <div class="fv-card-by">${creator ? `by ${esc(creator)}` : 'Creator details unavailable'}</div>
@@ -103,10 +120,10 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#fv-query').value = button.dataset.search;
     search(button.dataset.search);
   }));
-  $('#fv-ai').addEventListener('click', () => go('/delva.html'));
-  $('#fv-ai-hero').addEventListener('click', () => go('/delva.html'));
-  $('#fv-canvas').addEventListener('click', () => go('/studio.html'));
-  $('#fv-signup').addEventListener('click', () => go('/studio.html'));
+  $('#fv-ai').addEventListener('click', () => openDelva($('#fv-ai')));
+  $('#fv-ai-hero').addEventListener('click', () => openDelva($('#fv-ai-hero')));
+  $('#fv-canvas').addEventListener('click', async () => { if (!signedIn()) { window.location.href='/signup.html?next=flowvacanvas'; return; } window.location.href='https://city-boy1.github.io/flowva-editor/'; });
+  $('#fv-signup').addEventListener('click', () => { window.location.href=signedIn()?'/dashboard.html':'/signup.html'; });
   $('#fv-login').addEventListener('click', () => { window.location.href='/login.html'; });
   $('#fv-menu').addEventListener('click', () => $('#fv-mobile-nav').classList.toggle('open'));
   $('#fv-filter-row').addEventListener('click', event => {
