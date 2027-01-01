@@ -122,6 +122,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#fv-file-filter [data-file-category]').forEach(item => item.classList.toggle('active',item===button));
     await loadFileTypes(button.dataset.fileCategory);
   });
+  const priceInput = $('#fv-sale-price');
+  const saleType = $('#fv-sale-type');
+  const earnings = $('#fv-earnings');
+  const updateEarnings = () => { const amount = Math.max(0,Number(priceInput.value)||0); earnings.textContent = money(amount*Number(saleType.value),'GHS'); };
+  priceInput.addEventListener('input',updateEarnings);
+  saleType.addEventListener('change',updateEarnings);
+  updateEarnings();
   loadHome();
   loadFileTypes('All');
 });
