@@ -116,20 +116,29 @@ function _buildNavbarHTML() {
     { href: '/marketplace.html', label: 'Marketplace' },
     { href: '/dashboard.html', label: 'Dashboard', authOnly: true },
     { href: '/creator.html', label: 'Creators' },
-    { href: '/project-marketplace.html', label: 'Projects', guestOnly: true },
     { href: '/footer/community.html', label: 'Community', guestOnly: true },
     { href: '/footer/about.html', label: 'About', guestOnly: true },
     { href: '/messages.html', label: 'Messages', authOnly: true },
     { href: '/admin.html', label: 'Admin', authOnly: true, adminOnly: true },
   ];
 
- const navLinkHTML = links
+  const navLinkHTML = links
     .filter(l => (!l.authOnly || isLoggedIn) && (!l.adminOnly || user?.role === 'ADMIN'))
     .map(l => `
       <a href="${l.href}" class="nav-link ${currentPage === l.href ? 'active' : ''} ${l.adminOnly ? 'nav-link--admin' : ''} ${l.guestOnly && isLoggedIn ? 'nav-link--desktop-hidden' : ''}" data-navlink>
         ${l.label}
       </a>`)
     .join('');
+
+  const jobsMenuHTML = `
+    <details class="nav-jobs-menu">
+      <summary class="nav-link">Jobs <span aria-hidden="true">⌄</span></summary>
+      <div class="nav-jobs-dropdown">
+        <a href="/creator.html">Hire a Creator</a>
+        <a href="/post-a-job.html">Post a Job</a>
+        <a href="/project-marketplace.html">Browse Jobs</a>
+      </div>
+    </details>`;
 
   const avatarLetter = _escape((user?.name || 'U').charAt(0).toUpperCase());
   const avatarName = _escape(user?.name ?? '');
@@ -178,6 +187,7 @@ function _buildNavbarHTML() {
 
         <div class="nav-links" id="nav-links" role="menubar">
           ${navLinkHTML}
+          ${jobsMenuHTML}
         </div>
 
         <div class="nav-actions">
@@ -359,6 +369,14 @@ if (AppState.isLoggedIn()) {
     style.textContent = `
     .nav-link--desktop-hidden { display: none; }
 @media (max-width: 768px) { .nav-link--desktop-hidden { display: flex; } }
+      .nav-jobs-menu { position:relative; }
+      .nav-jobs-menu>summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; }
+      .nav-jobs-menu>summary::-webkit-details-marker { display:none; }
+      .nav-jobs-menu[open]>summary { color:var(--accent-hover); background:var(--accent-soft); }
+      .nav-jobs-dropdown { position:absolute; top:calc(100% + 10px); left:0; min-width:190px; padding:7px; background:var(--bg-raised); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); z-index:var(--z-dropdown); }
+      .nav-jobs-dropdown a { display:block; padding:10px 12px; border-radius:var(--radius-md); color:var(--text-secondary); font-size:.86rem; text-decoration:none; white-space:nowrap; }
+      .nav-jobs-dropdown a:hover { color:var(--accent-hover); background:var(--accent-soft); }
+      @media(max-width:768px) { .nav-jobs-menu { width:100%; } .nav-jobs-menu>summary { width:100%; } .nav-jobs-dropdown { position:static; margin:4px 0 8px 12px; box-shadow:none; } }
       .nav-user-menu { position: relative; }
 
       .nav-avatar-btn {
