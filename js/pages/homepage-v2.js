@@ -36,6 +36,7 @@ function productCard(product) {
     <h3 title="${esc(product.title)}">${esc(product.title || 'Untitled asset')}</h3>
     <div class="fv-card-meta"><span>${esc(product.category || 'Asset')} ${rating}</span><b>${money(product.price,product.currency)}</b></div>
     <div class="fv-card-by">${creator ? `by ${esc(creator)}` : 'Creator details unavailable'}</div>
+    ${product.likesCount != null || product.salesCount != null ? `<div class="fv-card-stats">${Number(product.likesCount||0).toLocaleString()} likes · ${Number(product.salesCount||0).toLocaleString()} sold</div>` : ''}
   </article>`;
 }
 function renderProducts(items, target='#fv-products') {
@@ -53,7 +54,7 @@ function renderHeroPreview(items) {
   const art = $('#fv-hero-art');
   const image = lead.thumbnailUrl || lead.previewUrl;
   art.innerHTML = `<div class="fv-art-dots"></div><div class="fv-art-lines"></div>
-    <div class="fv-product-float">${image ? `<img src="${esc(image)}" alt="${esc(lead.title)}" fetchpriority="high">` : '<div class="no-image">Preview unavailable</div>'}<strong>${esc(lead.title)}</strong><small>${money(lead.price,lead.currency)} · ${esc(lead.category || 'Marketplace asset')}</small></div>
+    <div class="fv-product-float">${image ? `<img src="${esc(image)}" alt="${esc(lead.title)}" fetchpriority="high">` : '<div class="no-image">Preview unavailable</div>'}<strong>${esc(lead.title)}</strong><small>${money(lead.price,lead.currency)} · ${esc(lead.category || 'Marketplace asset')} · ${Number(lead.likesCount||0).toLocaleString()} likes · ${Number(lead.salesCount||0).toLocaleString()} sold</small></div>
     <div class="fv-float-chip fv-chip-top"><b>${esc(lead.creator?.name || 'Flowva creator')}</b>${esc(lead.category || 'Creator asset')}</div>
     <div class="fv-float-chip fv-chip-bottom fv-chip-purple">✦ Published on Flowva</div>`;
 }
