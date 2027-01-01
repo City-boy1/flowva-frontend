@@ -4,7 +4,7 @@ import AppState from '../core/state.js';
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const money = (price,currency='GHS') => price == null ? 'Price on request' : new Intl.NumberFormat(undefined,{style:'currency',currency:currency==='GHS'?'GHS':currency,maximumFractionDigits:2}).format(Number(price));
-const signedIn = () => Boolean(AppState.getToken?.() || AppState.getUser?.());
+const signedIn = () => Boolean(AppState.isLoggedIn?.() || AppState.getToken?.() || AppState.getUser?.());
 const go = path => { window.location.href = signedIn() ? path : '/signup.html'; };
 async function openDelva(button) {
   if (!signedIn()) { window.location.href='/signup.html'; return; }
@@ -94,9 +94,10 @@ async function loadHome() {
   }
   homeData = result.data.data;
   currentProducts = homeData.products || [];
-  renderProducts(currentProducts);
+  const featured = [...currentProducts].sort((a,b) => (Number(b.salesCount)||0)-(Number(a.salesCount)||0) || (Number(b.rating)||0)-(Number(a.rating)||0));
+  renderProducts(featured);
   renderProducts(currentProducts.slice(0,8),'#fv-new-products');
-  renderHeroPreview(currentProducts);
+  renderHeroPreview(featured);
   renderCategories(homeData.categories || []);
   renderStats(homeData.stats || {});
 }
@@ -111,7 +112,7 @@ async function search(query) {
   $('#fv-view-all').href = '/marketplace.html?q='+encodeURIComponent(term);
   $('#featured').scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {\n  await api.restoreSession();
   $('#fv-search').addEventListener('submit', event => {
     event.preventDefault();
     search($('#fv-query').value);
@@ -122,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   $('#fv-ai').addEventListener('click', () => openDelva($('#fv-ai')));
   $('#fv-ai-hero').addEventListener('click', () => openDelva($('#fv-ai-hero')));
-  $('#fv-canvas').addEventListener('click', async () => { if (!signedIn()) { window.location.href='/signup.html?next=flowvacanvas'; return; } window.location.href='https://city-boy1.github.io/flowva-editor/'; });
+  const openCanvas = () => { if (!signedIn()) { window.location.href='/signup.html?next=flowvacanvas'; return; } window.location.href='https://city-boy1.github.io/flowva-editor/'; };\n  $('#fv-canvas').addEventListener('click',openCanvas);\n  $('#fv-studio-open')?.addEventListener('click',event=>{event.preventDefault();openCanvas();});
   $('#fv-signup').addEventListener('click', () => { window.location.href=signedIn()?'/dashboard.html':'/signup.html'; });
   $('#fv-login').addEventListener('click', () => { window.location.href='/login.html'; });
   $('#fv-menu').addEventListener('click', () => $('#fv-mobile-nav').classList.toggle('open'));
