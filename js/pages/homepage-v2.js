@@ -142,7 +142,14 @@ document.addEventListener('DOMContentLoaded', async () => {\n  await api.restore
     if (!button) return;
     document.querySelectorAll('#fv-filter-row [data-filter]').forEach(item => item.classList.toggle('active',item===button));
     const filter = button.dataset.filter.toLowerCase();
-    renderProducts(filter==='all' ? currentProducts : currentProducts.filter(item => (item.category || '').toLowerCase().includes(filter)));
+    if (filter === 'all') {
+      $('#fv-products-title').textContent = 'Featured Templates';
+      currentProducts = homeData?.products || [];
+      renderProducts(currentProducts);
+    } else {
+      $('#fv-products-title').textContent = filter === 'animations' ? '2D Animations' : filter === 'whiteboard' ? 'Whiteboard Videos' : 'Templates';
+      search($('#fv-query').value,filter);
+    }
   });
   $('#fv-file-filter').addEventListener('click', async event => {
     const button = event.target.closest('[data-file-category]');
