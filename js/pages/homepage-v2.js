@@ -118,7 +118,7 @@ async function search(query,category='') {
   const result = await api.homepage.search(term,{limit:24,...(category?{category}:{})});
   const products = result.ok ? (result.data?.products || []) : [];
   renderProducts(products);
-  $('#fv-products-title').textContent = 'Search results';
+  $('#fv-products-title').textContent = category === 'animations' ? '2D Animations' : category === 'whiteboard' ? 'Whiteboard Videos' : category === 'templates' ? 'Templates' : 'Search results';
   $('#fv-view-all').href = '/marketplace.html?q='+encodeURIComponent(term);
   $('#featured').scrollIntoView({behavior:'smooth',block:'start'});
 }
