@@ -86,30 +86,44 @@ const simpleIconSlugs = {
   kinemaster:'kinemaster','vn-editor':'vn',capcut:'capcut'
 };
 async function loadFileTypes(category='All') {
-  const result = await api.homepage.fileTypes(category);
-  const items = result.ok ? (result.data?.fileTypes || []) : [];
-  if (category === 'All') allFileTypes = items;
-  const list = category === 'All' ? allFileTypes : items;
-  $('#fv-filetypes').innerHTML = list.length
-    ? list.map(item => { const slug = simpleIconSlugs[item.iconKey]; const icon = item.iconUrl || (slug ? `https://cdn.simpleicons.org/${slug}` : ''); return `<div class="fv-file"><span class="fv-file-mark">${icon ? `<img src="${esc(icon)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<b>.${esc(item.extension)}</b></span><span class="fv-file-name">${esc(item.name)}</span></div>`; }).join('')
-    : '<div class="fv-empty">The supported file catalog could not be loaded.</div>';
+  const target = $('#fv-filetypes');
+  try {
+    const result = await api.homepage.fileTypes(category);
+    const items = result.ok ? (result.data?.fileTypes || []) : [];
+    if (category === 'All') allFileTypes = items;
+    target.innerHTML = items.length
+      ? items.map(item => { const slug = simpleIconSlugs[item.iconKey]; const icon = item.iconUrl || (slug ? `https://cdn.simpleicons.org/${slug}` : ''); return `<div class="fv-file"><span class="fv-file-mark">${icon ? `<img src="${esc(icon)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<b>.${esc(item.extension)}</b></span><span class="fv-file-name">${esc(item.name)}</span></div>`; }).join('')
+      : '<div class="fv-empty">Supported file formats are temporarily unavailable.</div>';
+  } catch (error) {
+    console.error('[Flowva homepage] file types:', error);
+    target.innerHTML = '<div class="fv-empty">Supported file formats are temporarily unavailable.</div>';
+  }
 }
 async function loadHome() {
-  $('#fv-products').innerHTML = '<div class="fv-loading">Loading published assets…</div>';
-  const result = await api.homepage.get();
-  if (!result.ok || !result.data?.data) {
-    $('#fv-products').innerHTML = '<div class="fv-empty">Marketplace data could not be loaded. Please refresh in a moment.</div>';
-    $('#fv-categories').innerHTML = '<div class="fv-empty">Categories are temporarily unavailable.</div>';
-    return;
+  const products = $('#fv-products');
+  const newest = $('#fv-new-products');
+  const categories = $('#fv-categories');
+  products.innerHTML = '<div class="fv-loading">Loading published assets…</div>';
+  newest.innerHTML = '<div class="fv-loading">Loading the newest published assets…</div>';
+  categories.innerHTML = '<div class="fv-loading">Loading categories…</div>';
+  try {
+    const result = await api.homepage.get();
+    const payload = result.data?.data || result.data;
+    if (!result.ok || !payload) throw new Error(result.error || 'Homepage data unavailable');
+    homeData = payload;
+    currentProducts = Array.isArray(homeData.products) ? homeData.products : [];
+    const featured = [...currentProducts].sort((a,b) => (Number(b.salesCount)||0)-(Number(a.salesCount)||0) || (Number(b.rating)||0)-(Number(a.rating)||0));
+    renderProducts(featured);
+    renderProducts(currentProducts.slice(0,8),'#fv-new-products');
+    renderHeroPreview(featured);
+    renderCategories(homeData.categories || []);
+    renderStats(homeData.stats || {});
+  } catch (error) {
+    console.error('[Flowva homepage] marketplace data:', error);
+    products.innerHTML = '<div class="fv-empty">We couldn’t load marketplace assets right now. Please try again.</div>';
+    newest.innerHTML = '<div class="fv-empty">New creator uploads will appear here when available.</div>';
+    categories.innerHTML = '<div class="fv-empty">Marketplace categories are temporarily unavailable.</div>';
   }
-  homeData = result.data.data;
-  currentProducts = homeData.products || [];
-  const featured = [...currentProducts].sort((a,b) => (Number(b.salesCount)||0)-(Number(a.salesCount)||0) || (Number(b.rating)||0)-(Number(a.rating)||0));
-  renderProducts(featured);
-  renderProducts(currentProducts.slice(0,8),'#fv-new-products');
-  renderHeroPreview(featured);
-  renderCategories(homeData.categories || []);
-  renderStats(homeData.stats || {});
 }
 async function search(query,category='') {
   const term = query.trim();
@@ -122,7 +136,8 @@ async function search(query,category='') {
   $('#fv-view-all').href = '/marketplace.html?q='+encodeURIComponent(term);
   $('#featured').scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.addEventListener('DOMContentLoaded', async () => {\n  await api.restoreSession();
+document.addEventListener('DOMContentLoaded', async () => {
+  await api.restoreSession();
   $('#fv-search').addEventListener('submit', event => {
     event.preventDefault();
     search($('#fv-query').value,$('#fv-search-type').value);
@@ -133,10 +148,23 @@ document.addEventListener('DOMContentLoaded', async () => {\n  await api.restore
   }));
   $('#fv-ai').addEventListener('click', () => openDelva($('#fv-ai')));
   $('#fv-ai-hero').addEventListener('click', () => openDelva($('#fv-ai-hero')));
-  const openCanvas = () => { if (!signedIn()) { window.location.href='/signup.html?next=flowvacanvas'; return; } window.location.href='https://city-boy1.github.io/flowva-editor/'; };\n  $('#fv-canvas').addEventListener('click',openCanvas);\n  $('#fv-studio-open')?.addEventListener('click',event=>{event.preventDefault();openCanvas();});
+  const openCanvas = () => { if (!signedIn()) { window.location.href='/signup.html?next=flowvacanvas'; return; } window.location.href='https://city-boy1.github.io/flowva-editor/'; };
+  $('#fv-canvas').addEventListener('click',openCanvas);
+  $('#fv-studio-open')?.addEventListener('click',event=>{event.preventDefault();openCanvas();});
   $('#fv-signup').addEventListener('click', () => { window.location.href=signedIn()?'/dashboard.html':'/signup.html'; });
   $('#fv-login').addEventListener('click', () => { window.location.href='/login.html'; });
-  $('#fv-menu').addEventListener('click', () => $('#fv-mobile-nav').classList.toggle('open'));
+  const menuButton = $('#fv-menu');
+  const mobileNav = $('#fv-mobile-nav');
+  menuButton.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open menu');
+  }));
   $('#fv-filter-row').addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
