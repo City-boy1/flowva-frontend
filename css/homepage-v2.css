@@ -51,3 +51,5 @@
  .fv-bottom-cta{order:11}
  .fv-hero-art{display:none}
 }
+
+.fv-file{display:flex;align-items:center;gap:9px;min-height:57px}.fv-file-mark{width:35px;height:35px;flex:0 0 35px;border-radius:9px;background:#f0edff;display:grid;place-items:center;position:relative;overflow:hidden;color:#5143c8}.fv-file-mark img{position:absolute;inset:8px;width:19px;height:19px;object-fit:contain}.fv-file-mark b{font:800 8px Outfit;color:#5143c8;max-width:100%;text-align:center;overflow:hidden;white-space:nowrap}.fv-file-name{font-size:9px;line-height:1.35;color:#59647a}
