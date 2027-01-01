@@ -337,9 +337,8 @@ async function _initNavbar() {
   const mount = document.getElementById('shared-navbar');
   if (!mount) return;
 
-  mount.innerHTML = _buildNavbarHTML();
-
   await api.restoreSession();
+  mount.innerHTML = _buildNavbarHTML();
 
 if (AppState.isLoggedIn()) {
   const user = AppState.getUser();
