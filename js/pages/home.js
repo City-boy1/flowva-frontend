@@ -831,6 +831,10 @@ if (isVideo) {
   // HERO BUTTONS
   // ─────────────────────────────────────────────────────────────────────────
 
+  document.getElementById('btn-editor')?.addEventListener('click', () => {
+    window.location.href = 'https://city-boy1.github.io/flowva-editor/';
+  });
+
   document.getElementById('btn-delva')?.addEventListener('click', async () => {
     if (!AppState.isLoggedIn()) {
       Toast.show('Please sign up or log in to FlowvaMarket before using DELVA AI.', 'info');
