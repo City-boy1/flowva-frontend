@@ -831,6 +831,25 @@ if (isVideo) {
   // HERO BUTTONS
   // ─────────────────────────────────────────────────────────────────────────
 
+  // Get started follows the single FlowvaMarket account and role.
+  document.getElementById('btn-get-started')?.addEventListener('click', async () => {
+    const button = document.getElementById('btn-get-started');
+    if (button) { button.disabled = true; button.textContent = 'One moment…'; }
+    try {
+      await api.restoreSession();
+      if (!AppState.isLoggedIn()) {
+        window.location.href = 'signup.html?next=marketplace.html';
+        return;
+      }
+      const role = String(AppState.getUser()?.role || '').toUpperCase();
+      window.location.href = role === 'CREATOR' || role === 'ADMIN'
+        ? 'dashboard.html'
+        : 'marketplace.html';
+    } catch {
+      window.location.href = 'signup.html?next=marketplace.html';
+    }
+  });
+
   document.getElementById('btn-editor')?.addEventListener('click', () => {
     window.location.href = 'https://city-boy1.github.io/flowva-editor/';
   });
