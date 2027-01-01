@@ -2738,6 +2738,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   applyRoleUI();
 
+  document.getElementById('btn-dashboard-delva')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    const original = button.textContent;
+    button.textContent = 'Connecting to DELVA…';
+    try {
+      const result = await api.post('/delva/session-ticket', {});
+      const ticket = result.data?.data?.ticket;
+      if (!result.ok || !ticket) throw new Error(result.error || result.data?.message || 'Could not open DELVA right now.');
+      const target = new URL('https://city-boy1.github.io/Delva-AI/');
+      target.searchParams.set('flowva_ticket', ticket);
+      window.location.href = target.toString();
+    } catch (error) {
+      Toast.show(error.message || 'Could not connect to DELVA. Please try again.', 'error');
+      button.disabled = false;
+      button.textContent = original;
+    }
+  });
+
   const hireEntry = document.getElementById('hire-entry');
 const projectsWrap = document.getElementById('projects-list-wrap');
 const toggleBtn = document.getElementById('toggle-projects-btn');
