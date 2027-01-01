@@ -67,7 +67,6 @@ function renderCategories(categories=[]) {
   </a>`).join('') || '<div class="fv-empty">Marketplace categories are not available yet.</div>';
 }
 function renderStats(stats={}) {
-  $('#fv-new-count').textContent = Number(stats.newThisWeek || 0).toLocaleString();
   $('#fv-total-count').textContent = Number(stats.templates || 0).toLocaleString();
   $('#fv-creators-count').textContent = Number(stats.verifiedCreators || 0).toLocaleString();
   $('#fv-rating').textContent = stats.averageRating == null ? '—' : `${Number(stats.averageRating).toFixed(1)}/5 ★`;
