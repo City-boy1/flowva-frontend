@@ -150,18 +150,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const openCanvas = () => { if (!signedIn()) { window.location.href='/signup.html?next=flowvacanvas'; return; } window.location.href='https://city-boy1.github.io/flowva-editor/'; };
   $('#fv-canvas').addEventListener('click',openCanvas);
   $('#fv-studio-open')?.addEventListener('click',event=>{event.preventDefault();openCanvas();});
-  const menuButton = $('#fv-menu');
-  const mobileNav = $('#fv-mobile-nav');
-  menuButton.addEventListener('click', () => {
-    const isOpen = mobileNav.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-  });
-  mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    mobileNav.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open menu');
-  }));
   $('#fv-filter-row').addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
