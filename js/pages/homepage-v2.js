@@ -101,11 +101,11 @@ async function loadHome() {
   renderCategories(homeData.categories || []);
   renderStats(homeData.stats || {});
 }
-async function search(query) {
+async function search(query,category='') {
   const term = query.trim();
-  if (!term) return loadHome();
+  if (!term && !category) return loadHome();
   $('#fv-products').innerHTML = '<div class="fv-loading">Searching published assets…</div>';
-  const result = await api.homepage.search(term,{limit:24});
+  const result = await api.homepage.search(term,{limit:24,...(category?{category}:{})});
   const products = result.ok ? (result.data?.products || []) : [];
   renderProducts(products);
   $('#fv-products-title').textContent = 'Search results';
@@ -115,7 +115,7 @@ async function search(query) {
 document.addEventListener('DOMContentLoaded', async () => {\n  await api.restoreSession();
   $('#fv-search').addEventListener('submit', event => {
     event.preventDefault();
-    search($('#fv-query').value);
+    search($('#fv-query').value,$('#fv-search-type').value);
   });
   document.querySelectorAll('[data-search]').forEach(button => button.addEventListener('click', () => {
     $('#fv-query').value = button.dataset.search;
