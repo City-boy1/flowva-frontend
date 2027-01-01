@@ -286,6 +286,23 @@ const api = {
   },
 
 
+  // ── Public marketplace homepage ───────────────────────────────────────────
+  homepage: {
+    get: (params = {}) => {
+      const qs = new URLSearchParams(params).toString();
+      return request('GET', `/homepage${qs ? `?${qs}` : ''}`);
+    },
+    products: (params = {}) => {
+      const qs = new URLSearchParams(params).toString();
+      return request('GET', `/homepage/products${qs ? `?${qs}` : ''}`);
+    },
+    search: (q, params = {}) => {
+      const qs = new URLSearchParams({ q, ...params }).toString();
+      return request('GET', `/homepage/search?${qs}`);
+    },
+    fileTypes: (category = 'All') => request('GET', `/homepage/file-types?category=${encodeURIComponent(category)}`),
+  },
+
   // ── Templates ─────────────────────────────────────────────────────────────
   templates: {
     list: (params = {}) => {
