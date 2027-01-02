@@ -2749,8 +2749,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const ticket = result.data?.data?.ticket;
       if (!result.ok || !ticket) throw new Error(result.error || result.data?.message || 'Could not connect to FlowvaEditor.');
       const target = new URL('https://city-boy1.github.io/flowva-editor/index.html');
-      target.searchParams.set('flowva_ticket', ticket);
-      target.hash = '/editor';
+      // Put the one-time ticket in the URL fragment so it is never sent to GitHub Pages logs.
+      target.hash = '/editor?flowva_ticket=' + encodeURIComponent(ticket);
       window.location.assign(target.toString());
     } catch (error) {
       Toast.show(error.message || 'Could not connect to FlowvaEditor. Please try again.', 'error');
