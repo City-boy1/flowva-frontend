@@ -23,7 +23,36 @@
         // Backend always appends ?orderId=... to both the success and
         // cancel redirect URLs (see payment.service.ts initializeCheckout)
         // for both Paystack and Skrill — no guessing needed.
+        async function checkCreditPurchase() {
+            const reference = params.get('reference');
+            const cancelled = params.get('status') === 'cancelled';
+            await api.restoreSession();
+            if (!reference) { showFailed(); return; }
+            if (cancelled) { showCancelled(); return; }
+            statusEl.textContent = '⏳';
+            messageEl.textContent = 'Confirming your DELVA credit purchase…';
+            let attempts = 0;
+            const poll = setInterval(async () => {
+                attempts++;
+                const res = await api.delvaCredits.verify(reference);
+                const result = res.data?.data || res.data;
+                if (res.ok && (result?.verified || result?.status === 'SUCCESS')) {
+                    clearInterval(poll);
+                    statusEl.textContent = '✓';
+                    statusEl.style.color = '#10b981';
+                    messageEl.textContent = result.credits + ' DELVA credits have been added to your wallet. Return to your DELVA tab to continue.';
+                    actionEl.innerHTML = '<a href="https://flowvamarket.com/" class="btn btn--primary">Back to Flowva</a>';
+                } else if (attempts >= 10) {
+                    clearInterval(poll);
+                    statusEl.textContent = '⏳';
+                    messageEl.textContent = 'Your payment is still being confirmed. Return to DELVA in your other tab; the wallet will update when the payment provider confirms it.';
+                    actionEl.innerHTML = '<a href="https://flowvamarket.com/" class="btn btn--ghost">Back to Flowva</a>';
+                }
+            }, 3000);
+        }
+
         async function checkPayment() {
+            if (params.get('type') === 'delva_credits') return checkCreditPurchase();
             const orderId = params.get('orderId');
             const cancelled = params.get('status') === 'cancelled';
 
@@ -44,7 +73,6 @@
                     showSuccess(res.data.templateId);
                 } else if (attempts >= 10) {
                     clearInterval(poll);
-                    // Webhook may still come — send to dashboard
                     messageEl.textContent = 'Payment received — your purchase will appear in your dashboard shortly.';
                     actionEl.innerHTML = `<a href="dashboard.html#purchases" class="btn">Go to Dashboard</a>`;
                 }
