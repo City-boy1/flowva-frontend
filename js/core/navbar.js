@@ -550,7 +550,7 @@ if (AppState.isLoggedIn()) {
       const result = await api.post('/delva/session-ticket', {});
       const ticket = result.data?.data?.ticket;
       if (!result.ok || !ticket) throw new Error('Could not open DELVA right now.');
-      const target = new URL('https://city-boy1.github.io/Delva-AI/');
+      const target = new URL('https://city-boy1.github.io/flowva-editor/delva/');
       target.hash = new URLSearchParams({ flowva_ticket: ticket }).toString();
       window.location.href = target.toString();
     } catch {
