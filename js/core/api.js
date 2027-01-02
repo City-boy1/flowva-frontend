@@ -275,6 +275,13 @@ const api = {
     verify:            (reference)  => request('GET',  `/payments/verify/${reference}`),    
   },
 
+  // ── DELVA credits ─────────────────────────────────────────────────────────
+  delvaCredits: {
+    packs: (currency) => request('GET', `/delva/workspace/credits/packs${currency ? `?currency=${encodeURIComponent(currency)}` : ''}`),
+    checkout: (payload) => request('POST', '/delva/workspace/credits/checkout', payload),
+    verify: (reference) => request('GET', `/delva/workspace/credits/verify/${encodeURIComponent(reference)}`),
+  },
+
   // ── Payouts ───────────────────────────────────────────────────────────────
     payouts: {
     getWallet:   () => request('GET', '/payouts/wallet'),
