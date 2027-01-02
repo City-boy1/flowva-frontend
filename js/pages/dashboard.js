@@ -2738,8 +2738,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   applyRoleUI();
 
-  document.getElementById('btn-dashboard-editor')?.addEventListener('click', () => {
-    window.location.href = 'https://city-boy1.github.io/flowva-editor/';
+  document.getElementById('btn-dashboard-editor')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const original = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Connecting to editor…';
+    try {
+      // Use the same one-time, 60-second identity handoff already used for DELVA.
+      const result = await api.post('/delva/session-ticket', {});
+      const ticket = result.data?.data?.ticket;
+      if (!result.ok || !ticket) throw new Error(result.error || result.data?.message || 'Could not connect to FlowvaEditor.');
+      const target = new URL('https://city-boy1.github.io/flowva-editor/index.html');
+      target.searchParams.set('flowva_ticket', ticket);
+      target.hash = '/editor';
+      window.location.assign(target.toString());
+    } catch (error) {
+      Toast.show(error.message || 'Could not connect to FlowvaEditor. Please try again.', 'error');
+      button.disabled = false;
+      button.textContent = original;
+    }
   });
 
   document.getElementById('btn-dashboard-delva')?.addEventListener('click', async (event) => {
